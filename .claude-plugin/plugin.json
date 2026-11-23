@@ -1,0 +1,7 @@
+{
+    "name": "code-review-thomas",
+    "description": "Code review the way a senior colleague does it: the bugs a diff introduces, and the leftovers, noise and pattern drift that make a codebase rot.",
+    "author": {
+        "name": "Thomas Goethals"
+    }
+}
