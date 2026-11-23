@@ -14,6 +14,18 @@ The review reads like a PR comment: a one-line verdict, then numbered findings w
 - **Fit:** helpers, folders, effects and Tailwind values that ignore how the codebase already does it.
 - **i18n keys and feature flags**, including the data a flagged feature writes.
 
+## Example
+
+A real run, unedited: `/code-review-thomas 3` on [marktperspectief#3](https://github.com/SerDiuK/marktperspectief/pull/3) at [`f5642ef`](https://github.com/SerDiuK/marktperspectief/commit/f5642ef32013e9f1c4b13ff4746eb87435b1efa0).
+
+> One way in left open on the demo, and two test assertions to tighten.
+>
+> 1. `src/mcp/chat.ts:269` — The MCP gets around the upload refusal: nothing on the demo refuses the OAuth flow or `/api/mcp`, so a visitor who connects claude.ai can call `confirm_instrument`, which writes through `ingestRaw` just like an upload, and since `clearLedger` never deletes `instruments`, the row outlives the reload (the reason this PR gives for refusing uploads) and, when it has a Yahoo symbol, every nightly sync fetches it. `ingestRaw` can't hold the check, because `loadDemo` imports through it: refuse the three confirm tools in `src/mcp/server.ts` when `isDemo`, or all of `/api/mcp` on the demo. Adding `/oauth2/consent` to `accountPaths` wouldn't do it, since authorize skips consent once the shared user has given it once.
+> 2. `src/lib/auth.test.ts:87` — The IP check passes if the sign-in writes no session, and the 403 doesn't show that it worked: the demo plugin's before hook runs ahead of the endpoint's session middleware, so it refuses an empty cookie too. The `userAgent: ""` override has no test, since the request sends no user agent. Send a `user-agent` header and assert both columns on the session this sign-in created (its token is in the cookie).
+> 3. `src/features/import/actions.test.ts:43` — The `$count` assertion is implied by `["rejected"]`: every `rejected` result comes from `notImported`, which writes nothing, not even a `raw_imports` row. Drop it and `before`.
+>
+> Not checked: the OAuth connect flow on the live demo; that `/api/mcp` is reachable there is read from the code, not tried.
+
 ## Install
 
 As a plugin:
