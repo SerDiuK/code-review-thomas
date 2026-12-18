@@ -14,6 +14,8 @@ The review reads like a PR comment: a one-line verdict, then numbered findings w
 - **Fit:** helpers, folders, effects and Tailwind values that ignore how the codebase already does it.
 - **i18n keys and feature flags**, including the data a flagged feature writes.
 
+It leaves formatting out on purpose, even when a repo's docs have rules for it. Whitespace, line width, quotes, semicolons, and import and class order are for the formatter and linter to enforce, not a review.
+
 ## Example
 
 A real run, unedited: `/code-review-thomas 3` on [marktperspectief#3](https://github.com/SerDiuK/marktperspectief/pull/3) at [`f5642ef`](https://github.com/SerDiuK/marktperspectief/commit/f5642ef32013e9f1c4b13ff4746eb87435b1efa0).
