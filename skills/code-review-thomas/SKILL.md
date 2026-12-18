@@ -110,6 +110,7 @@ Flag-off covers data too. When the flagged feature writes rows or documents that
 
 - Without `--deep` or `audit`: no multi-agent fan-out, no subagents, no verification passes. One read, one pass.
 - No nitpicks: if you wouldn't type it in a PR comment to someone you respect, drop it. Unused surface is never a nitpick — a table, queue, package, method or constant with no consumer always clears the bar.
+- Leave out what the repo's CI already checks: read its scripts and workflows once to see which linting, typechecking and unused-code or dependency checks run. Still report a bug that breaks something at runtime, even if the typecheck would catch it too.
 - No hedged filler ("consider possibly…"), no severity matrices, no report scaffolding. Deep mode's gate order is the one exception.
 - Don't restate what the diff does — the author wrote it.
 - Read-only: don't apply fixes unless explicitly asked afterwards.

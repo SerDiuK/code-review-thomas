@@ -14,7 +14,7 @@ The review reads like a PR comment: a one-line verdict, then numbered findings w
 - **Fit:** helpers, folders, effects and Tailwind values that ignore how the codebase already does it.
 - **i18n keys and feature flags**, including the data a flagged feature writes.
 
-It leaves formatting out on purpose, even when a repo's docs have rules for it. Whitespace, line width, quotes, semicolons, and import and class order are for the formatter and linter to enforce, not a review.
+It leaves formatting out on purpose, even when a repo's docs have rules for it. Whitespace, line width, quotes, semicolons, and import and class order are for the formatter and linter to enforce, not a review. The same goes for whatever the repo's CI already checks, such as lint rules, types and unused code: those checks give the same answer every time, and a model doesn't. A bug that breaks something at runtime is still reported, even if the typecheck would catch it too.
 
 ## Example
 
